@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Gateway de Pagamento Moderno - PIX, Cartão e Criptomoedas">
+    <title>PayGate - Gateway de Pagamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="brand-text">PayGate</span>
+                </div>
+                <button class="help-btn" id="helpBtn">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="17" r="0.5" fill="currentColor" stroke="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Home Screen -->
+            <div class="screen active" id="homeScreen">
+                <div class="screen-header">
+                    <h1 class="screen-title">Olá, Usuário</h1>
+                    <p class="screen-subtitle">Gerencie seus pagamentos com facilidade</p>
+                </div>
+
+                <!-- Balance Card -->
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <span class="balance-label">Saldo Disponível</span>
+                        <button class="eye-btn" id="toggleBalance">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="balance-amount" id="balanceAmount">R$ 12.450,80</div>
+                    <div class="balance-footer">
+                        <div class="balance-stat">
+                            <span class="stat-label">Recebido</span>
+                            <span class="stat-value positive">+R$ 3.200,00</span>
+                        </div>
+                        <div class="balance-stat">
+                            <span class="stat-label">Gasto</span>
+                            <span class="stat-value negative">-R$ 1.850,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section">
+                    <h2 class="section-title">Atalhos de Pagamento</h2>
+                    <div class="quick-actions">
+                        <button class="action-btn" data-action="pix">
+                            <div class="action-icon pix-gradient">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="action-label">PIX</span>
+                        </button>
+                        <button class="action-btn" data-action="card">
+                            <div class="action-icon card-gradient">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2 10H22" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span class="action-label">Cartão</span>
+                        </button>
+                        <button class="action-btn" data-action="crypto">
+                            <div class="action-icon crypto-gradient">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span class="action-label">Crypto</span>
+                        </button>
+                        <button class="action-btn" data-action="invoice">
+                            <div class="action-icon invoice-gradient">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="action-label">Fatura</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="section">
+                    <h2 class="section-title">Transações Recentes</h2>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-icon pix-bg">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Transferência PIX</div>
+                                <div class="transaction-date">Hoje, 10:30</div>
+                            </div>
+                            <div class="transaction-amount negative">-R$ 250,00</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon card-bg">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Compra no Cartão</div>
+                                <div class="transaction-date">Ontem, 15:45</div>
+                            </div>
+                            <div class="transaction-amount negative">-R$ 1.200,00</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-icon crypto-bg">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-details">
+                                <div class="transaction-name">Recebimento Crypto</div>
+                                <div class="transaction-date">25 Nov, 09:15</div>
+                            </div>
+                            <div class="transaction-amount positive">+R$ 3.200,00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIX Payment Screen -->
+            <div class="screen" id="pixScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-back="home">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h1 class="screen-title">Pagamento PIX</h1>
+                </div>
+
+                <div class="payment-form">
+                    <div class="pix-options">
+                        <button class="pix-option active" data-pix-type="qrcode">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                <rect x="3" y="13" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                <rect x="13" y="3" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                <rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>QR Code</span>
+                        </button>
+                        <button class="pix-option" data-pix-type="key">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="5" y="10" width="14" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>Chave PIX</span>
+                        </button>
+                    </div>
+
+                    <div class="pix-content" id="pixQRCode">
+                        <div class="qr-code-container">
+                            <div class="qr-code">
+                                <div class="qr-placeholder">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="3" y="3" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                        <rect x="3" y="13" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                        <rect x="13" y="3" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                        <rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="qr-instruction">Escaneie o QR Code para pagar</p>
+                        </div>
+                    </div>
+
+                    <div class="pix-content hidden" id="pixKey">
+                        <div class="form-group">
+                            <label class="form-label">Chave PIX</label>
+                            <input type="text" class="form-input" placeholder="Digite a chave PIX" id="pixKeyInput">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Valor</label>
+                            <input type="text" class="form-input" placeholder="R$ 0,00" id="pixAmountInput">
+                        </div>
+                        <button class="btn-primary" id="confirmPixBtn">
+                            <span>Confirmar Pagamento</span>
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Payment Screen -->
+            <div class="screen" id="cardScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-back="home">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h1 class="screen-title">Pagamento com Cartão</h1>
+                </div>
+
+                <div class="payment-form">
+                    <!-- Saved Cards -->
+                    <div class="saved-cards">
+                        <div class="card-item" data-card="1">
+                            <div class="card-visual visa-gradient">
+                                <div class="card-chip"></div>
+                                <div class="card-number">•••• •••• •••• 4532</div>
+                                <div class="card-footer">
+                                    <div class="card-holder">JOÃO SILVA</div>
+                                    <div class="card-brand">VISA</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-item" data-card="2">
+                            <div class="card-visual mastercard-gradient">
+                                <div class="card-chip"></div>
+                                <div class="card-number">•••• •••• •••• 8765</div>
+                                <div class="card-footer">
+                                    <div class="card-holder">JOÃO SILVA</div>
+                                    <div class="card-brand">MASTER</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="add-card-btn" id="addCardBtn">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>Adicionar Cartão</span>
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Valor</label>
+                        <input type="text" class="form-input" placeholder="R$ 0,00" id="cardAmountInput">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">CVV</label>
+                        <input type="text" class="form-input" placeholder="•••" maxlength="3" id="cardCVVInput">
+                    </div>
+
+                    <button class="btn-primary" id="confirmCardBtn">
+                        <span>Confirmar Pagamento</span>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Crypto Payment Screen -->
+            <div class="screen" id="cryptoScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-back="home">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h1 class="screen-title">Pagamento Crypto</h1>
+                </div>
+
+                <div class="payment-form">
+                    <div class="crypto-selector">
+                        <button class="crypto-option active" data-crypto="btc">
+                            <div class="crypto-icon btc-gradient">₿</div>
+                            <div class="crypto-info">
+                                <div class="crypto-name">Bitcoin</div>
+                                <div class="crypto-rate">R$ 325.450,00</div>
+                            </div>
+                        </button>
+                        <button class="crypto-option" data-crypto="eth">
+                            <div class="crypto-icon eth-gradient">Ξ</div>
+                            <div class="crypto-info">
+                                <div class="crypto-name">Ethereum</div>
+                                <div class="crypto-rate">R$ 12.850,00</div>
+                            </div>
+                        </button>
+                        <button class="crypto-option" data-crypto="usdt">
+                            <div class="crypto-icon usdt-gradient">₮</div>
+                            <div class="crypto-info">
+                                <div class="crypto-name">Tether</div>
+                                <div class="crypto-rate">R$ 5,45</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Endereço da Carteira</label>
+                        <input type="text" class="form-input" placeholder="0x..." id="cryptoWalletInput">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Valor em BRL</label>
+                        <input type="text" class="form-input" placeholder="R$ 0,00" id="cryptoAmountInput">
+                    </div>
+
+                    <div class="crypto-conversion">
+                        <span class="conversion-label">Você receberá aproximadamente:</span>
+                        <span class="conversion-value" id="cryptoConversion">0.00000000 BTC</span>
+                    </div>
+
+                    <button class="btn-primary" id="confirmCryptoBtn">
+                        <span>Confirmar Pagamento</span>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Invoice Screen -->
+            <div class="screen" id="invoiceScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-back="home">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h1 class="screen-title">Faturas</h1>
+                </div>
+
+                <div class="invoice-summary">
+                    <div class="summary-card">
+                        <div class="summary-label">Fatura Atual</div>
+                        <div class="summary-amount">R$ 2.450,80</div>
+                        <div class="summary-date">Vencimento: 05 Dez 2025</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Histórico de Faturas</h2>
+                    <div class="invoices-list">
+                        <div class="invoice-item">
+                            <div class="invoice-info">
+                                <div class="invoice-month">Novembro 2025</div>
+                                <div class="invoice-status paid">Paga</div>
+                            </div>
+                            <div class="invoice-amount">R$ 1.850,00</div>
+                        </div>
+                        <div class="invoice-item">
+                            <div class="invoice-info">
+                                <div class="invoice-month">Outubro 2025</div>
+                                <div class="invoice-status paid">Paga</div>
+                            </div>
+                            <div class="invoice-amount">R$ 2.120,50</div>
+                        </div>
+                        <div class="invoice-item">
+                            <div class="invoice-info">
+                                <div class="invoice-month">Setembro 2025</div>
+                                <div class="invoice-status paid">Paga</div>
+                            </div>
+                            <div class="invoice-amount">R$ 1.675,30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="downloadInvoiceBtn">
+                    <span>Baixar Fatura Atual</span>
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Help Screen -->
+            <div class="screen" id="helpScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-back="home">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h1 class="screen-title">Central de Ajuda</h1>
+                </div>
+
+                <div class="help-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Como podemos ajudar?">
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Perguntas Frequentes</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>Como fazer um pagamento PIX?</span>
+                                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                Acesse a opção PIX no menu de atalhos, escolha entre QR Code ou Chave PIX, insira os dados e confirme o pagamento.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>Como adicionar um novo cartão?</span>
+                                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                Na tela de pagamento com cartão, clique em "Adicionar Cartão" e preencha os dados do seu cartão de crédito ou débito.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>Como funciona o pagamento em criptomoedas?</span>
+                                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                Selecione a criptomoeda desejada, insira o endereço da carteira e o valor. O sistema calculará automaticamente a conversão.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span>Como visualizar minhas faturas?</span>
+                                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="faq-answer">
+                                Acesse a seção "Fatura" nos atalhos para ver sua fatura atual e o histórico de faturas anteriores.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Contato</h2>
+                    <div class="contact-options">
+                        <a href="mailto:suporte@paygate.com" class="contact-btn">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>suporte@paygate.com</span>
+                        </a>
+                        <a href="tel:+5511999999999" class="contact-btn">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 16.92V19.92C22 20.4696 21.5523 20.9204 21.0034 20.9931C20.3301 21.0796 19.7091 21.1231 19.14 21.1231C9.57273 21.1231 2 13.5504 2 3.98308C2 3.41397 2.04345 2.79297 2.12986 2.11966C2.20257 1.57077 2.65337 1.12308 3.203 1.12308H6.203C6.47286 1.12308 6.70213 1.31544 6.75804 1.57892C6.80772 1.81128 6.85403 2.02617 6.89698 2.22361C7.10645 3.16248 7.40872 4.06056 7.79478 4.90784C7.88778 5.11583 7.82083 5.36182 7.63478 5.49784L5.72078 6.97784C6.93478 9.39784 9.60278 12.0658 12.0228 13.2798L13.5028 11.3658C13.6388 11.1798 13.8848 11.1128 14.0928 11.2058C14.9401 11.5919 15.8382 11.8941 16.7771 12.1036C16.9745 12.1466 17.1894 12.1929 17.4218 12.2426C17.6852 12.2985 17.8776 12.5277 17.8776 12.7976V15.7976C17.8776 16.0676 17.6852 16.2969 17.4218 16.3528Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>+55 11 99999-9999</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="home">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-screen="invoice">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Fatura</span>
+            </button>
+            <button class="nav-item nav-center" data-screen="payment">
+                <div class="center-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </button>
+            <button class="nav-item" data-screen="help">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Ajuda</span>
+            </button>
+            <button class="nav-item" data-screen="profile">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Perfil</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="toast-message">Pagamento realizado com sucesso!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
