@@ -2,6 +2,8 @@
 
 Um aplicativo moderno de gateway de pagamento com suporte para PIX, Cartões e Criptomoedas.
 
+![demonstração](https://github.com/eumatoliveira/App-Bank-Card-Crypto-payments-/blob/main/V%C3%ADdeo%20sem%20t%C3%ADtulo%20%E2%80%90%20Feito%20com%20o%20Clipchamp.gif).
+
 ## 🚀 Funcionalidades
 
 ### Métodos de Pagamento
